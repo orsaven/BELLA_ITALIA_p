@@ -18,6 +18,16 @@
   align-items: start;
 }
 
+.footer-demo-note {
+  display: block;
+  margin-block-start: 1.75rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border-stone);
+  color: var(--ash-muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
 .footer-col-brand {
   display: flex;
   flex-direction: column;

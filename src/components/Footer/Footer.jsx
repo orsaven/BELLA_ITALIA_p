@@ -59,6 +59,9 @@ export default function Footer() {
           </div>
 
         </div>
+        <small className="footer-demo-note">
+          Bella Italia to projekt demonstracyjny wykonany przez ORSAVEN. Zamówienia, płatności i rezerwacje mają charakter symulacyjny.
+        </small>
       </div>
     </footer>
   );
