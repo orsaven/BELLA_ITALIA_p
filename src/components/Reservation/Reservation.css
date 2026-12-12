@@ -1,0 +1,322 @@
+.reservation-section {
+  --reservation-rule: #3a3d3f;
+  --reservation-control-edge: #70777b;
+  --reservation-error: #ff9382;
+  margin-top: -1px;
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+  background: linear-gradient(180deg, #070808 0%, var(--stone-920) 24%, var(--stone-920) 72%, #050606 100%);
+}
+
+.reservation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  align-items: start;
+  gap: clamp(2.2rem, 6.25vw, 6rem);
+}
+
+.reservation-context,
+.reservation-form,
+.reservation-group,
+.reservation-field {
+  min-inline-size: 0;
+}
+
+.reservation-context h2 {
+  font-size: clamp(2rem, 4vw, 2.875rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.reservation-hours {
+  max-inline-size: 24rem;
+  margin-block-start: clamp(1.15rem, 3vw, 2rem);
+}
+
+.reservation-hours h3 {
+  font: 650 1rem/1.35 var(--font-sans);
+}
+
+.reservation-hours dl {
+  margin-block-start: 0.64rem;
+  border-block-start: 1px solid var(--reservation-rule);
+}
+
+.reservation-hours dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.3rem 0.8rem;
+  padding-block: 0.5rem;
+  border-block-end: 1px solid var(--reservation-rule);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.reservation-hours dt,
+.reservation-summary dt {
+  color: var(--ash);
+}
+
+.reservation-hours dd {
+  color: var(--chalk);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.reservation-group {
+  padding: 0;
+  border: 0;
+}
+
+.reservation-group + .reservation-group {
+  margin-block-start: 1.65rem;
+}
+
+.reservation-group legend {
+  inline-size: 100%;
+  margin-block-end: 0.95rem;
+  padding-block-end: 0.65rem;
+  border-block-end: 1px solid var(--reservation-rule);
+  color: var(--chalk);
+  font: 650 1.125rem/1.3 var(--font-sans);
+}
+
+.reservation-fields {
+  display: grid;
+  gap: 1rem clamp(0.75rem, 1.6vw, 1.1rem);
+}
+
+.reservation-fields--slot {
+  grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
+}
+
+.reservation-fields--contact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.reservation-field--wide {
+  grid-column: 1 / -1;
+}
+
+.reservation-field label {
+  display: block;
+  margin-block-end: 0.45rem;
+  color: var(--ash);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.reservation-field :is(input, select) {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 3.1rem;
+  padding: 0.68rem 0.78rem;
+  border: 1px solid var(--reservation-control-edge);
+  border-radius: 0.25rem;
+  color: var(--chalk);
+  background: var(--stone-880);
+  color-scheme: dark;
+  font: 500 1rem/1.35 var(--font-sans);
+  transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.reservation-fields--slot :is(input, select) {
+  font-variant-numeric: tabular-nums;
+}
+
+.reservation-field input::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: start;
+}
+
+.reservation-field input::placeholder {
+  color: var(--ash-muted);
+  opacity: 1;
+}
+
+.reservation-field :is(input, select):enabled:hover {
+  border-color: var(--ash);
+}
+
+.reservation-field :is(input, select):focus-visible {
+  border-color: var(--cream);
+  background: var(--stone-820);
+}
+
+.reservation-field :is(input, select)[aria-invalid='true'] {
+  border-color: var(--reservation-error);
+}
+
+.reservation-field-hint,
+.reservation-field .field-error-msg {
+  display: block;
+  margin-block-start: 0.4rem;
+  color: var(--ash);
+  font-size: 0.84rem;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+
+.reservation-field .field-error-msg,
+.reservation-validation-summary {
+  color: var(--reservation-error);
+}
+
+.reservation-validation-summary {
+  margin-block-end: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 2px solid currentColor;
+  background: rgba(255, 147, 130, 0.06);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.reservation-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: 1.55rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--reservation-rule);
+}
+
+.reservation-submit,
+.reservation-modal-btn {
+  display: inline-flex;
+  min-block-size: 3.1rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid var(--chalk);
+  border-radius: 0.25rem;
+  color: var(--stone-980);
+  background: var(--chalk);
+  font: 700 0.92rem/1.3 var(--font-sans);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.reservation-submit svg {
+  flex: none;
+}
+
+.reservation-submit:enabled:hover,
+.reservation-modal-btn:enabled:hover {
+  border-color: var(--cream);
+  background: var(--cream);
+}
+
+.reservation-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.reservation-form :is(input, select, button):focus-visible,
+.reservation-modal button:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+.reservation-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+  background: rgba(5, 6, 6, 0.84);
+}
+
+.reservation-modal {
+  position: relative;
+  inline-size: min(100%, 31rem);
+  max-block-size: calc(100vh - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  border: 1px solid var(--reservation-control-edge);
+  border-radius: 0.35rem;
+  color: var(--chalk);
+  background: var(--stone-920);
+}
+
+.reservation-modal-close {
+  position: absolute;
+  inset-block-start: 0.65rem;
+  inset-inline-end: 0.65rem;
+  display: grid;
+  inline-size: 44px;
+  block-size: 44px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  color: var(--chalk);
+  background: transparent;
+  cursor: pointer;
+}
+
+.reservation-modal-close:hover {
+  border-color: var(--reservation-control-edge);
+  background: var(--stone-820);
+}
+
+.reservation-modal h3 {
+  padding-inline-end: 2.25rem;
+  font: 400 clamp(1.7rem, 5vw, 2.35rem)/1.12 var(--font-serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.reservation-modal > p {
+  margin-block-start: 0.7rem;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.reservation-summary {
+  margin-block: 1.15rem 1.25rem;
+  border-block-start: 1px solid var(--reservation-rule);
+}
+
+.reservation-summary > div {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, 0.75fr) minmax(0, 1.25fr);
+  align-items: baseline;
+  gap: 0.3rem 0.7rem;
+  padding-block: 0.6rem;
+  border-block-end: 1px solid var(--reservation-rule);
+  font-size: 0.91rem;
+  line-height: 1.45;
+}
+
+.reservation-summary dd {
+  color: var(--chalk);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.reservation-modal-btn {
+  inline-size: 100%;
+}
+
+@media (max-width: 760px) {
+  .reservation-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .reservation-fields--slot,
+  .reservation-fields--contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reservation-submit {
+    inline-size: 100%;
+  }
+}
